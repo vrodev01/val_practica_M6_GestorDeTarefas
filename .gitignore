@@ -1,0 +1,14 @@
+# Entornos virtuales
+.venv/
+venv/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+
+# Apuntes personales
+*.pdf
+

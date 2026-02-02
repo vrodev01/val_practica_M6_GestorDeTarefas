@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de tarefas</title>
+    <!-- enlazamos o CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+
+    <h1>App de Gestao de Tarefas</h1>
+
+    <!-- Formulario para criar tarefa -->
+    <form action="/criar-tarefa" method="post">
+        <input type="text" name="conteudo_tarefa" placeholder="Tarefa" autofocus>
+        <button type="submit">Guardar</button>
+    </form>
+
+    <hr>
+
+    <!-- lista de tarefas-->
+    <ul>
+        {% for tarefa in lista_de_tarefas %}
+            <li>
+                <span class="{% if tarefa.feita %}tarefa_feita{% endif %}">
+                   {{ tarefa.conteudo }}
+                </span>
+
+                <!-- Marcar como feita -->
+                <a href="/tarefa-feita/{{ tarefa.id }}">✅</a>
+
+                <!-- apagar -->
+                <a href="/eliminar-tarefa/{{ tarefa.id }}">🗑️</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.tarefa_feita {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
